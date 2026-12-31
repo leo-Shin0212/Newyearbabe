@@ -1,0 +1,257 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --background: #100d18;
+    --pink: #e9a9c4;
+    --text: #eee5ed;
+    --muted: #a99eae;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: rgba(151, 76, 119, 0.12);
+    filter: blur(100px);
+    border-radius: 50%;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 650px);
+    margin: auto;
+    padding: 100px 0 35px;
+    text-align: center;
+}
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease;
+}
+
+.eyebrow {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(42px, 9vw, 75px);
+    line-height: 1.18;
+}
+
+h1 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin: 25px 0;
+}
+
+.heart-icon {
+    color: var(--pink);
+    font-size: 42px;
+    margin: 5px 0 25px;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+button {
+    padding: 15px 26px;
+    border: 1px solid rgba(233, 169, 196, 0.6);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--pink);
+    color: #160e18;
+    transform: translateY(-3px);
+}
+
+button span {
+    margin-left: 12px;
+}
+
+.hint {
+    color: #827789;
+    font-size: 10px;
+    margin-top: 22px;
+}
+
+.letter {
+    display: none;
+    padding: 55px 35px;
+    margin-top: 40px;
+    text-align: left;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.09);
+    animation: reveal 1s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: #c9becb;
+    font-size: 13px;
+    line-height: 2.2;
+    margin-bottom: 20px;
+}
+
+.line {
+    height: 1px;
+    width: 45px;
+    background: var(--pink);
+    margin: 30px 0;
+}
+
+.letter h3 {
+    color: var(--pink);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.letter .signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--pink);
+    margin-top: 25px;
+}
+
+#surpriseBtn {
+    margin-top: 20px;
+}
+
+#finalMessage {
+    display: none;
+    text-align: center;
+    margin-top: 45px;
+    padding: 30px 10px;
+    animation: reveal 1s ease;
+}
+
+#finalMessage h2 {
+    font-size: 29px;
+    color: var(--pink);
+}
+
+#finalMessage p {
+    margin-top: 15px;
+}
+
+.big-heart {
+    color: var(--pink);
+    font-size: 55px;
+    margin-top: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+footer {
+    margin-top: 70px;
+    color: #74697c;
+    letter-spacing: 3px;
+    font-size: 9px;
+}
+
+.floating-heart {
+    position: fixed;
+    z-index: 3;
+    bottom: -30px;
+    color: var(--pink);
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .wrapper {
+        padding-top: 50px;
+    }
+
+    .letter {
+        padding: 35px 22px;
+    }
+
+    .letter h2 {
+        font-size: 27px;
+    }
+
+    .letter p {
+        font-size: 12px;
+    }
+}
